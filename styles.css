@@ -190,26 +190,63 @@ section {
     gap: 2rem;
 }
 
-.video-placeholder {
-    aspect-ratio: 16/9;
-    background: var(--secondary-bg);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--glass-border);
+.video-container {
     position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
     overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s, border-color 0.3s;
 }
 
-.video-placeholder::before {
-    content: '▶ Play Video';
-    font-size: 1.2rem;
+.video-container:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.resources-section {
+    margin-top: 4rem;
+    padding: 3rem;
+    background: linear-gradient(145deg, var(--card-bg), var(--secondary-bg));
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+.resources-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
     color: var(--text-color);
-    background: rgba(0,0,0,0.5);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    backdrop-filter: blur(4px);
+}
+
+.resources-section p {
+    color: #8b949e;
+    margin-bottom: 2rem;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(88, 166, 255, 0.4);
 }
 
 /* Local Collectors Contact */
